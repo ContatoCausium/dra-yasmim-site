@@ -1,0 +1,27 @@
+/* Cor: um rosé frio tirado do bordado vinho do jaleco. Só aqui; sem este arquivo o site volta ao cinza.
+   O tom fica do lado rosa (nunca bege) e longe do dente em 3D, que precisa ler como branco. */
+:root {
+  --rose-0: #f8eef0;
+  --rose-1: #f1dfe3;
+  --rose-2: #e8d1d5;
+  --rose-3: #dfc0c6;
+  --vinho: #7b2c40;
+}
+/* abertura e fecho: a luz rosé nasce atrás dela e morre no cinza das bordas */
+.hero__painel { background: radial-gradient(ellipse 62% 78% at 48% 46%, var(--rose-3) 0%, var(--rose-2) 38%, rgb(from var(--rose-1) r g b / 0) 100%), linear-gradient(105deg, #e6e2e2 0%, #d8d2d2 100%); }
+.agendar { background: radial-gradient(ellipse calc(820 * var(--u)) calc(760 * var(--u)) at 50% calc(420 * var(--u)), var(--rose-3) 0%, var(--rose-2) 40%, rgb(from var(--rose-1) r g b / 0) 100%), linear-gradient(105deg, #e6e2e2 0%, #d8d2d2 100%); }
+/* seções do meio */
+.etapas__painel { background: linear-gradient(160deg, var(--rose-0) 0%, var(--rose-1) 100%); }
+.etapas__lista li { border-top-color: rgb(from var(--vinho) r g b / 0.26); }
+.etapas__n { color: var(--vinho); }
+.manifesto__fundo { color: #f7eaed; }
+/* detalhes em vinho */
+.titulo .marca-letra, .agendar__titulo .marca-letra, .manifesto__marca, .hero__h1 b, .cuidados__titulo b { color: var(--vinho); }
+.duvida__p[aria-expanded='true'] .mais, .cuidados__trilho .is-ativo { background: var(--vinho); }
+::selection { background: var(--vinho); }
+:where(html:not(.is-scrolling):not(.toque)) .botao:not(.botao--claro):hover,
+.botao:not(.botao--claro).is-tocado, .botao:not(.botao--claro):active { background: var(--vinho); }
+@media (max-width: 899px) {
+  .hero__painel { background: radial-gradient(ellipse 105% 62% at 50% 50%, var(--rose-3) 0%, var(--rose-2) 42%, rgb(from var(--rose-1) r g b / 0) 100%), linear-gradient(105deg, #e6e2e2 0%, #d8d2d2 100%); }
+  .agendar { background: radial-gradient(ellipse calc(400 * var(--u)) calc(480 * var(--u)) at 50% calc(250 * var(--u)), var(--rose-3) 0%, var(--rose-2) 42%, rgb(from var(--rose-1) r g b / 0) 100%), linear-gradient(105deg, #e6e2e2 0%, #d8d2d2 100%); }
+}
