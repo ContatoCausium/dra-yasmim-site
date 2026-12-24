@@ -2,9 +2,8 @@
 .agendar { position: relative; margin: 12px; padding: calc(70 * var(--u)) 0 0; border-radius: 32px; background: linear-gradient(105deg, var(--painel-luz) 0%, var(--painel) 100%); overflow: clip;
   --mulher-h: calc(860 * var(--u)); --mulher-w: calc(var(--mulher-h) * 872 / 1404); --alto: calc(420 * var(--u)); --cobre: calc(86 * var(--u)); }
 .agendar__alto { position: relative; height: var(--alto); }
-.agendar__nome { position: absolute; left: 0; right: 0; top: calc(280 * var(--u)); text-align: center; color: #fff; font-size: min(calc(400 * var(--u)), 27.4vw); font-weight: 800; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; user-select: none; }
-.agendar__nome > span { display: block; }
-.agendar__nome--frente { z-index: 1; top: calc(280 * var(--u) - var(--alto)); color: rgb(255 255 255 / 0.3); pointer-events: none; }
+/* o nome sobe na vertical, inteiro atrás dela, como na abertura do celular */
+.agendar__nome { position: absolute; left: calc(50% - 420 * var(--u)); top: 0; color: #fff; font-size: calc(214 * var(--u)); font-weight: 800; line-height: 0.92; letter-spacing: -0.045em; white-space: nowrap; user-select: none; writing-mode: vertical-rl; rotate: 180deg; }
 .agendar__bloco { position: relative; padding: calc(var(--mulher-h) - var(--alto) - var(--cobre)) calc(40 * var(--su)) calc(34 * var(--su)); }
 .agendar__mulher { position: absolute; left: 50%; top: calc(var(--alto) * -1); width: var(--mulher-w); max-width: none; height: var(--mulher-h); margin-left: calc(var(--mulher-w) / -2); pointer-events: none; filter: saturate(0.85); }
 .agendar__cartao {
@@ -54,8 +53,8 @@
 .agendar__soares { width: 128px; margin: 0 0 8px; filter: grayscale(1); opacity: 0.8; }
 @media (max-width: 899px) {
   .agendar { margin: 8px; padding-top: 34px; border-radius: 24px; --mulher-h: calc(560 * var(--u)); --alto: calc(280 * var(--u)); --cobre: calc(56 * var(--u)); }
-  .agendar__nome { top: calc(230 * var(--u)); font-size: calc(108 * var(--u)); }
-  .agendar__nome--frente { top: calc(230 * var(--u) - var(--alto)); color: rgb(255 255 255 / 0.4); }
+  .agendar__nome { left: calc(4 * var(--u)); top: calc(26 * var(--u)); font-size: calc(134 * var(--u)); }
+  .agendar__mulher { margin-left: calc(var(--mulher-w) / -2 + 40 * var(--u)); }
   .agendar__bloco { padding-left: 10px; padding-right: 10px; padding-bottom: 26px; }
   .agendar__cartao { grid-template-columns: 1fr; gap: 26px; padding: 26px 20px; }
   .agendar__titulo { font-size: 44px; }
