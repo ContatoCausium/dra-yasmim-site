@@ -1,0 +1,18 @@
+/* Etapas: cinco passos num painel de cor clara */
+.etapas { padding-left: 12px; padding-right: 12px; }
+.etapas__painel { max-width: none; padding: calc(84 * var(--su)) max(calc(48 * var(--su)), calc((100vw - 24px - var(--largura)) / 2)); border-radius: 32px; background: var(--pele-1); }
+.etapas .titulo { max-width: 14em; margin-bottom: calc(64 * var(--su)); }
+.etapas__lista { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: calc(28 * var(--su)); }
+.etapas__lista li { display: grid; align-content: start; gap: 6px; padding-top: 18px; border-top: 1px solid rgb(var(--tinta-rgb) / 0.24); }
+.etapas__n { font-size: calc(54 * var(--su)); line-height: 1; color: var(--pele-4); margin-bottom: calc(26 * var(--su)); }
+.etapas__lista strong { font-size: calc(19 * var(--su)); font-weight: 500; letter-spacing: -0.02em; }
+.etapas__lista li > span:last-child { font-size: 15px; line-height: 1.45; color: rgb(var(--tinta-rgb) / 0.74); }
+@media (max-width: 899px) {
+  .etapas { padding-left: 8px; padding-right: 8px; }
+  .etapas__painel { padding: 44px 20px 28px; border-radius: 24px; }
+  .etapas .titulo { margin-bottom: 30px; }
+  .etapas__lista { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .etapas__lista li { grid-template-columns: 52px minmax(0, 1fr); gap: 2px 0; padding: 18px 0; }
+  .etapas__n { grid-row: 1 / span 2; font-size: 38px; margin: 0; }
+  .etapas__lista strong { font-size: 18px; }
+}

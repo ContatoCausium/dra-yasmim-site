@@ -1,0 +1,20 @@
+/* Caso real: antes e depois com um controle nativo (dedo, mouse e teclado) */
+.caso__grade { display: grid; grid-template-columns: minmax(0, 1.862fr) minmax(0, 1fr); gap: var(--vao); }
+.compara { --p: 50%; position: relative; aspect-ratio: 1080 / 580; border-radius: var(--raio); overflow: clip; background: var(--pele-1); touch-action: pan-y; }
+.compara img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.compara__antes { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+.compara__t { position: absolute; bottom: 16px; padding: 6px 13px; border-radius: 999px; background: rgb(255 255 255 / 0.86); font-size: 14px; }
+.compara__t--a { left: 16px; } .compara__t--d { right: 16px; }
+.compara__fio { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: var(--claro); pointer-events: none; }
+.compara__fio i { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 48px; height: 48px; margin: -24px; border-radius: 50%; background: var(--claro); color: var(--tinta); box-shadow: 0 8px 24px -8px rgb(var(--tinta-rgb) / 0.5); }
+.compara__fio svg { width: 20px; }
+.compara input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.compara:has(input:focus-visible) { outline: 2px solid var(--tinta); outline-offset: 4px; }
+.caso__pe { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 18px; }
+.caso__pe .pequeno { color: rgb(var(--tinta-rgb) / 0.66); }
+.caso__pe .fio-link { font-size: 15px; font-weight: 500; }
+@media (max-width: 899px) {
+  .caso__grade { grid-template-columns: minmax(0, 1fr); }
+  .compara { aspect-ratio: 1 / 0.72; }
+  .caso__foto { aspect-ratio: 1 / 0.8; }
+}
