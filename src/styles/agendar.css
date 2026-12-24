@@ -1,6 +1,6 @@
 /* Fecho: o mesmo desenho da abertura, com o retrato dela; o cartão de agendamento cobre o pé da foto */
 .agendar { position: relative; margin: 12px; padding: calc(70 * var(--u)) 0 0; border-radius: 32px; background: linear-gradient(105deg, var(--painel-luz) 0%, var(--painel) 100%); overflow: clip;
-  --mulher-h: calc(860 * var(--u)); --mulher-w: calc(var(--mulher-h) * 872 / 1404); --alto: calc(420 * var(--u)); --cobre: calc(86 * var(--u)); }
+  --mulher-h: calc(866 * var(--u)); --mulher-w: calc(var(--mulher-h) * 920 / 1414); --alto: calc(420 * var(--u)); --cobre: calc(86 * var(--u)); }
 .agendar__alto { position: relative; height: var(--alto); }
 /* o nome sobe na vertical, inteiro atrás dela, como na abertura do celular */
 .agendar__nome { position: absolute; left: calc(50% - 362 * var(--u)); top: 0; color: #fff; font-size: calc(214 * var(--u)); font-weight: 800; line-height: 0.92; letter-spacing: -0.045em; white-space: nowrap; user-select: none; writing-mode: vertical-rl; rotate: 180deg; }
@@ -52,9 +52,9 @@
 
 .agendar__soares { width: 128px; margin: 0 0 8px; filter: grayscale(1); opacity: 0.8; }
 @media (max-width: 899px) {
-  .agendar { margin: 8px; padding-top: 34px; border-radius: 24px; --mulher-h: calc(560 * var(--u)); --alto: calc(280 * var(--u)); --cobre: calc(56 * var(--u)); }
-  .agendar__nome { left: calc(4 * var(--u)); top: calc(26 * var(--u)); font-size: calc(134 * var(--u)); }
-  .agendar__mulher { margin-left: calc(var(--mulher-w) / -2 + 40 * var(--u)); }
+  .agendar { margin: 8px; padding-top: 34px; border-radius: 24px; --mulher-h: calc(506 * var(--u)); --alto: calc(250 * var(--u)); --cobre: calc(40 * var(--u)); }
+  .agendar__nome { left: calc(4 * var(--u)); top: calc(30 * var(--u)); font-size: calc(122 * var(--u)); }
+  .agendar__mulher { margin-left: calc(var(--mulher-w) / -2 + 34 * var(--u)); }
   .agendar__bloco { padding-left: 10px; padding-right: 10px; padding-bottom: 26px; }
   .agendar__cartao { grid-template-columns: 1fr; gap: 26px; padding: 26px 20px; }
   .agendar__titulo { font-size: 44px; }

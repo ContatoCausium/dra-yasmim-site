@@ -23,7 +23,7 @@
 .js .hero:not(.is-aberto) :is(.hero__foto, .hero__nome, [data-hero]) { opacity: 0; }
 .js .hero:not(.is-aberto) .hero__nevoa { opacity: 1; }
 @media (max-width: 899px) {
-  .hero { padding: 8px 8px 12px; min-height: 540px; --borda: 20px; --foto-h: min(calc(508 * var(--u)), 60svh); --foto-desce: 0px; --lado: 0px; }
+  .hero { padding: 8px 8px 12px; min-height: 540px; --borda: 20px; --foto-h: min(calc(508 * var(--u)), 60svh); --foto-desce: 0px; --lado: calc(-5 * var(--u)); }
   .hero__painel { border-radius: 24px; }
   .hero__txt { top: 86px; bottom: 18px; right: var(--borda); width: auto; pointer-events: none; }
   .hero__h1 { font-size: calc(35 * var(--u)); }
