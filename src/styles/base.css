@@ -65,19 +65,19 @@ html.lenis, html.lenis body { height: auto; }
 }
 .titulo {
   font-family: var(--sans);
-  font-weight: 500;
-  font-size: calc(60 * var(--su));
+  font-weight: 300;
+  font-size: calc(64 * var(--su));
   line-height: 1.04;
-  letter-spacing: -0.038em;
+  letter-spacing: -0.028em;
   text-wrap: balance;
   color: var(--fg, var(--tinta));
 }
-.titulo .marca-letra { font-size: 0.93em; letter-spacing: -0.01em; }
+.titulo .marca-letra { font-size: 1em; letter-spacing: -0.03em; }
 .corpo {
   font-size: calc(18 * var(--su));
   line-height: 1.55;
   letter-spacing: -0.008em;
-  color: var(--fg-2, rgb(var(--tinta-rgb) / 0.66));
+  color: var(--fg-2, rgb(var(--tinta-rgb) / 0.86));
   text-wrap: pretty;
 }
 .pequeno { font-size: 14px; line-height: 1.4; letter-spacing: -0.003em; }
@@ -352,7 +352,7 @@ html.reduzido [data-palavras] .pl { opacity: 1 !important; filter: none !importa
 .cartao { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: calc(20 * var(--su)); }
 .cartao__pe { display: grid; gap: 6px; width: 100%; }
 .cartao__nome { font-size: calc(23 * var(--su)); line-height: 1.15; font-weight: 500; letter-spacing: -0.026em; }
-.cartao__papel { font-size: 14px; margin-top: -2px; color: rgb(var(--tinta-rgb) / 0.68); }
+.cartao__papel { font-size: 14px; margin-top: -2px; color: rgb(var(--tinta-rgb) / 0.84); }
 .cartao__desc { font-size: 15px; line-height: 1.45; letter-spacing: -0.005em; max-width: 36ch; }
 .cartao__linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
 .cartao__dados { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
@@ -374,3 +374,9 @@ html.reduzido [data-palavras] .pl { opacity: 1 !important; filter: none !importa
   .palavra__nome { font-size: 68px; }
   .palavra--p .palavra__nome { font-size: 52px; }
 }
+
+/* o selo: o logo num quadrado de cantos redondos, como nas artes dela */
+.selo { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 20px; border: 1.5px solid rgb(var(--tinta-rgb) / 0.34); }
+.selo img { width: 54px; height: auto; opacity: 0.86; }
+b { font-weight: 700; }
+.foto > img:first-of-type, .chip img { filter: saturate(0.78); }

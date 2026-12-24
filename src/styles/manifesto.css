@@ -7,10 +7,10 @@
   right: 0;
   top: calc(var(--secao) * 0.28);
   z-index: 0;
-  font-size: calc(430 * var(--su));
+  font-weight: 800; letter-spacing: -0.05em; font-size: calc(430 * var(--su));
   line-height: 1;
   white-space: nowrap;
-  color: rgb(var(--tinta-rgb) / 0.04);
+  color: #fff;
   pointer-events: none;
   user-select: none;
   text-align: center;
@@ -23,11 +23,11 @@
   text-align: center;
   font-size: calc(54 * var(--su));
   line-height: 1.16;
-  font-weight: 450;
-  letter-spacing: -0.038em;
+  font-weight: 300;
+  letter-spacing: -0.028em;
   text-wrap: balance;
 }
-.manifesto__marca { font-size: 0.94em; letter-spacing: -0.01em; color: var(--pele-4); white-space: nowrap; }
+.manifesto__marca { letter-spacing: -0.03em; white-space: nowrap; }
 .chip {
   display: inline-block;
   width: 1.52em;
@@ -52,7 +52,7 @@ html.reduzido [data-palavras] .chip { opacity: 1 !important; transform: none !im
 }
 .manifesto__pe li { display: grid; align-content: start; gap: 4px; padding-top: 18px; border-top: 1px solid rgb(var(--tinta-rgb) / 0.14); }
 .manifesto__pe strong { font-size: calc(19 * var(--su)); font-weight: 500; letter-spacing: -0.02em; }
-.manifesto__pe span { font-size: 15px; line-height: 1.45; color: rgb(var(--tinta-rgb) / 0.62); max-width: 30ch; }
+.manifesto__pe span { font-size: 15px; line-height: 1.45; color: rgb(var(--tinta-rgb) / 0.84); max-width: 30ch; }
 
 @media (max-width: 899px) {
   .manifesto__fundo { font-size: 240px; top: 40px; }

@@ -7,7 +7,7 @@ import { revelacoes } from './motion/revela.js';
 import { vidros } from './motion/vidro.js';
 import { hero } from './motion/hero.js';
 import { topo } from './motion/topo.js';
-import { tratamentos } from './motion/tratamentos.js';
+import { cuidados } from './motion/cuidados.js';
 import { desliza } from './motion/desliza.js';
 import { duvidas } from './motion/duvidas.js';
 import { compara } from './motion/compara.js';
@@ -27,7 +27,7 @@ function iniciar() {
   palavras();
   const h = hero();
   topo();
-  tratamentos();
+  cuidados();
   duvidas();
   compara();
   interacoes();

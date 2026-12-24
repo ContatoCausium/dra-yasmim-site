@@ -38,7 +38,7 @@
 .topo__marca:active { transform: scale(0.95); }
 .topo__marca img { width: 38px; height: auto; }
 .topo__menu { display: flex; align-items: center; gap: 2px; }
-.topo__link { position: relative; padding: 9px 15px; border-radius: 999px; font-size: 15px; font-weight: 450; letter-spacing: -0.012em; color: var(--tinta); isolation: isolate; }
+.topo__link { position: relative; padding: 9px 15px; border-radius: 999px; font-size: 15px; font-weight: 400; letter-spacing: -0.012em; color: var(--tinta); isolation: isolate; }
 .topo__link::before {
   content: '';
   position: absolute;

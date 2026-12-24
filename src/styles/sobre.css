@@ -2,13 +2,13 @@
 .sobre__miolo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: calc(80 * var(--su)); align-items: center; }
 .sobre__foto { height: calc(660 * var(--su)); }
 .sobre__txt { display: grid; gap: calc(24 * var(--su)); }
-.sobre__frase { font-size: calc(27 * var(--su)); line-height: 1.3; letter-spacing: -0.026em; text-wrap: pretty; }
+.sobre__frase { font-weight: 300; font-size: calc(27 * var(--su)); line-height: 1.3; letter-spacing: -0.026em; text-wrap: pretty; }
 .sobre__dados { display: flex; flex-wrap: wrap; gap: 14px 40px; padding-top: 22px; border-top: 1px solid rgb(var(--tinta-rgb) / 0.13); }
-.sobre__dados dt { font-size: 14px; color: rgb(var(--tinta-rgb) / 0.62); }
+.sobre__dados dt { font-size: 14px; color: rgb(var(--tinta-rgb) / 0.84); }
 .sobre__dados dd { font-size: 17px; font-weight: 500; letter-spacing: -0.015em; }
 @media (max-width: 899px) {
   .sobre__miolo { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .sobre__foto { height: auto; aspect-ratio: 1 / 1.18; }
   .sobre__txt { gap: 16px; }
-  .sobre__frase { font-size: 21px; }
+  .sobre__frase { font-weight: 300; font-size: 21px; }
 }

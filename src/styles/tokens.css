@@ -6,23 +6,23 @@
 
 :root {
   /* paleta "pele" (padrão): branco quente, tinta café, blocos em tons de pele */
-  --fundo: #faf8f5;
-  --painel: #e6dfd7; /* o painel do hero, nas bordas */
-  --painel-luz: #f8f5f1; /* e no meio, onde a luz bate */
-  --superficie: #f1ece6; /* cartões de texto, listas */
-  --tinta: #1f1a17;
-  --tinta-rgb: 31 26 23;
+  --fundo: #f4f3f1;
+  --painel: #cfceca; /* o painel do hero, nas bordas */
+  --painel-luz: #e0dfdc; /* e no meio, onde a luz bate */
+  --superficie: #eae9e6; /* cartões de texto, listas */
+  --tinta: #3f3e3b;
+  --tinta-rgb: 63 62 59;
   --claro: #ffffff; /* letra sobre foto e sobre bloco */
   --claro-rgb: 255 255 255;
-  --pele-1: #e8d4c6;
-  --pele-2: #d3bcab;
-  --pele-3: #ab9180;
-  --pele-3-rgb: 171 145 128;
-  --pele-4: #806451;
-  --pele-5: #37291f;
-  --bloco: #7f6a5a; /* o bloco de cor do fecho e os cartões de cor */
-  --bloco-rgb: 127 106 90;
-  --cta: #1f1a17;
+  --pele-1: #deddda;
+  --pele-2: #c6c5c1;
+  --pele-3: #a5a39e;
+  --pele-3-rgb: 165 163 158;
+  --pele-4: #54524e;
+  --pele-5: #2e2d2b;
+  --bloco: #d6d5d1; /* o bloco de cor do fecho e os cartões de cor */
+  --bloco-rgb: 214 213 209;
+  --cta: #3f3e3b;
   --sobre-cta: #ffffff;
   /* o vidro fosco (a névoa parada no pé das fotos): leitoso e neutro, nunca tingido nem escuro. --vidro é a cor
      do leite, --veu o quanto ele cobre onde mora a letra, --grao a força da geada (o leite granulado) e
@@ -41,8 +41,8 @@
   --vao: calc(16 * var(--su)); /* vão entre cartões */
   --secao: calc(140 * var(--su)); /* folga entre seções */
 
-  --marca: 'Gloock', 'Bodoni 72', Didot, Georgia, serif;
-  --marca-peso: 400;
+  --marca: 'Roboto Variable', Roboto, Arial, sans-serif;
+  --marca-peso: 700;
   --marca-estilo: normal;
   --marca-ajuste: 0.73; /* corpo relativo: letras mais largas pedem menos */
   /* métricas da letra da marca, em em (medidas na fonte; trocou a letra, meça de novo):
@@ -55,7 +55,7 @@
   --lado: calc(-66 * var(--u)); /* a pessoa sai do eixo para o nome inteiro caber */
   --marca-fim-a: 0.01;
   --marca-ini-b: 0;
-  --sans: 'DM Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Roboto Variable', Roboto, Arial, sans-serif;
 
   /* curvas e tempos da casa (os mesmos do motion, em CSS) */
   --out: cubic-bezier(0.22, 1, 0.36, 1);

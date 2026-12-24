@@ -49,7 +49,7 @@ export function hero() {
 
   // o nome afunda atrás dela enquanto o hero sai (só as letras andam: a foto fica parada)
   if (!REDUZIDO) {
-    const afunda = gsap.quickSetter(nome, '--afunda');
+    const afunda = gsap.quickSetter(el, '--afunda');
     ScrollTrigger.create({
       trigger: el,
       start: 'top top',
