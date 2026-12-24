@@ -1,39 +1,37 @@
-/* Abertura no desenho das artes: fundo cinza claro, ela recortada, o nome branco atrás e, de novo, translúcido por
-   cima do jaleco; título fino e grosso. No celular o nome fica na vertical, como nos posts. */
+/* Abertura: fundo cinza claro das artes, ela recortada e o nome branco gigante inteiro atrás dela, na altura da
+   cabeça. No computador ele se parte em duas metades; no celular fica inteiro, de ponta a ponta. */
 .hero {
   position: relative; height: 100svh; min-height: 580px; padding: 12px;
-  --foto-h: calc(884 * var(--u)); --foto-w: calc(var(--foto-h) * var(--hero-foto-w) / var(--hero-foto-h)); --foto-desce: calc(78 * var(--u)); --lado: 0px;
+  --foto-h: calc(884 * var(--u)); --foto-w: calc(var(--foto-h) * var(--hero-foto-w) / var(--hero-foto-h)); --foto-desce: calc(78 * var(--u)); --lado: calc(-58 * var(--u));
   --borda: calc(56 * var(--u));
 }
 .hero__painel { position: relative; height: 100%; border-radius: 32px; overflow: clip; isolation: isolate; background: linear-gradient(105deg, var(--painel-luz) 0%, var(--painel) 100%); }
 .hero__foto, .hero__nevoa { position: absolute; left: calc(50% + var(--lado)); bottom: calc(var(--foto-desce) * -1); width: var(--foto-w); max-width: none; height: var(--foto-h); margin-left: calc(var(--foto-w) / -2); }
 .hero__foto { z-index: 2; object-fit: cover; transform: translate3d(calc(var(--px, 0) * 8 * var(--u)), calc(var(--py, 0) * 5 * var(--u)), 0); }
 .hero__nevoa { z-index: 4; background: var(--hero-nevoa) center / 100% 100% no-repeat; filter: blur(calc(16 * var(--u))); mix-blend-mode: multiply; opacity: 0; pointer-events: none; }
-.hero__nome {
-  position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(2 * var(--u)); text-align: center; white-space: nowrap; user-select: none; pointer-events: none;
-  font-size: min(calc(400 * var(--u)), 27.4vw); font-weight: 800; line-height: 1; letter-spacing: -0.045em; color: #fff;
-  transform: translate3d(calc(var(--px, 0) * -26 * var(--u)), calc(var(--afunda, 0) * 90 * var(--u)), 0);
-}
-.hero__nome--frente { z-index: 3; color: rgb(255 255 255 / 0.36); }
+/* o nome: branco, sempre atrás dela */
+.hero__nome { position: absolute; z-index: 1; inset: 0; color: #fff; font-size: calc(292 * var(--u)); font-weight: 800; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; user-select: none; pointer-events: none; transform: translate3d(calc(var(--px, 0) * -22 * var(--u)), calc(var(--afunda, 0) * 90 * var(--u)), 0); }
+.hero__metade { position: absolute; bottom: calc(404 * var(--u)); }
+.hero__metade--a { right: calc(50% - var(--lado) + 104 * var(--u)); }
+.hero__metade--b { left: calc(50% + var(--lado) + 104 * var(--u)); }
 .hero__letras { display: block; }
-.hero__txt { position: absolute; z-index: 5; left: var(--borda); top: calc(176 * var(--u)); width: calc(400 * var(--u)); min-width: 290px; }
-.hero__h1 { font-size: max(28px, calc(50 * var(--u))); font-weight: 300; line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
-.hero__acoes { margin-top: max(20px, calc(32 * var(--u))); }
-.hero__lado { position: absolute; z-index: 5; right: var(--borda); top: calc(188 * var(--u)); width: max(210px, calc(236 * var(--u))); display: grid; gap: calc(20 * var(--u)); font-size: max(15px, calc(17 * var(--u))); line-height: 1.5; }
+.hero__txt { position: absolute; z-index: 5; left: var(--borda); bottom: var(--borda); width: calc(50% + var(--lado) - 334 * var(--u) - var(--borda)); min-width: 250px; }
+.hero__h1 { font-size: max(24px, calc(34 * var(--u))); font-weight: 300; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
+.hero__acoes { margin-top: max(18px, calc(26 * var(--u))); }
+.hero__lado { position: absolute; z-index: 5; right: var(--borda); bottom: var(--borda); width: max(210px, calc(250 * var(--u))); display: grid; gap: calc(20 * var(--u)); font-size: max(15px, calc(17 * var(--u))); line-height: 1.5; }
 .hero__crm { padding-top: calc(20 * var(--u)); border-top: 1px solid rgb(var(--tinta-rgb) / 0.22); }
 .js .hero:not(.is-aberto) :is(.hero__foto, .hero__nome, [data-hero]) { opacity: 0; }
 .js .hero:not(.is-aberto) .hero__nevoa { opacity: 1; }
 @media (max-width: 899px) {
-  .hero { padding: 8px 8px 12px; min-height: 540px; --borda: 20px; --foto-h: min(calc(520 * var(--u)), 61svh); --foto-desce: 0px; --lado: calc(44 * var(--u)); }
+  .hero { padding: 8px 8px 12px; min-height: 540px; --borda: 20px; --foto-h: min(calc(508 * var(--u)), 60svh); --foto-desce: 0px; --lado: 0px; }
   .hero__painel { border-radius: 24px; }
-  .hero__txt { top: 86px; right: var(--borda); width: auto; }
+  .hero__txt { top: 86px; bottom: 18px; right: var(--borda); width: auto; pointer-events: none; }
   .hero__h1 { font-size: calc(35 * var(--u)); }
-  .hero__acoes { position: fixed; position: absolute; }
-  .hero__txt { bottom: 18px; pointer-events: none; }
-  .hero__acoes { left: 0; right: 0; bottom: 0; margin: 0; pointer-events: auto; }
+  .hero__acoes { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; pointer-events: auto; }
   .hero__acoes .botao { width: 100%; justify-content: space-between; height: 56px; }
   .hero__lado { display: none; }
-  .hero__nome { left: calc(-4 * var(--u)); right: auto; bottom: 88px; font-size: min(calc(146 * var(--u)), 16.4svh); writing-mode: vertical-rl; rotate: 180deg; line-height: 0.92; transform: translate3d(0, calc(var(--afunda, 0) * -40 * var(--u)), 0); }
-  .hero__nome--frente { color: rgb(255 255 255 / 0.5); }
+  .hero__nome { display: flex; justify-content: center; align-items: flex-end; padding-bottom: calc(var(--foto-h) * 0.965 - 62 * var(--u)); font-size: calc(106 * var(--u)); transform: translate3d(0, calc(var(--afunda, 0) * 40 * var(--u)), 0); }
+  .hero__metade { position: static; }
 }
-@media (max-width: 899px) and (max-height: 700px) { .hero__txt { top: 74px; } .hero__h1 { font-size: 27px; } }
+@media (max-width: 899px) and (max-height: 700px) { .hero__txt { top: 78px; } .hero__h1 { font-size: calc(30 * var(--u)); } }
+@media (max-width: 899px) and (max-height: 600px) { .hero { --foto-h: 56svh; } .hero__h1 { font-size: 25px; } }
