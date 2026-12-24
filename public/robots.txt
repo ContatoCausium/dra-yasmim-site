@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://drayasmimoliveira.tritechdevs.com.br/sitemap.xml
+Sitemap: https://dra-yasmim-oliveira.vercel.app/sitemap.xml
