@@ -1,0 +1,52 @@
+/* Telas fora do comum: celular muito estreito, celular deitado e tablet deitado. Entra por último. */
+
+/* tablet deitado e notebook estreito: a frase da abertura não pode encostar no jaleco */
+@media (min-width: 900px) and (max-width: 1240px) {
+  .hero__txt { min-width: 0; width: max(178px, calc(50% + var(--lado) - 334 * var(--u) - var(--borda))); }
+  .hero__h1 { font-size: 21px; }
+}
+
+/* celular muito estreito */
+@media (max-width: 350px) {
+  .topo__barra { margin-left: 14px; margin-right: 14px; gap: 6px; }
+  .topo__marca { font-size: 13px; gap: 5px; padding-left: 0; padding-right: 0; }
+  .topo__marca img { width: 28px; }
+  .topo__cta.botao { padding: 0 11px; font-size: 13px; }
+  .cuidado h3 { font-size: 28px; }
+  .is-vivo .cuidados__trilho { left: 12px; right: 12px; padding: 5px; }
+  .cuidados__trilho button { padding: 0 4px; font-size: 12px; letter-spacing: -0.02em; }
+}
+
+/* celular deitado: texto à esquerda, ela (ou o dente) à direita, tudo medido pela altura */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero { --u: calc(100svh / 390); --foto-h: 80svh; --foto-desce: 0px; --lado: 22vw; --borda: 24px; padding: 8px; min-height: 300px; }
+  .hero__painel { border-radius: 24px; background: radial-gradient(ellipse 50vw 90svh at 72% 60%, var(--rose-3) 0%, var(--rose-2) 42%, rgb(from var(--rose-1) r g b / 0) 100%), linear-gradient(105deg, #e6e2e2 0%, #d8d2d2 100%); }
+  .hero__nome { display: flex; justify-content: center; align-items: flex-end; padding: 0 0 calc(var(--foto-h) * 0.6) 44vw; font-size: min(calc(118 * var(--u)), 12.4vw); }
+  .hero__metade { position: static; }
+  .hero__metade--b { margin-left: calc(var(--foto-h) * 0.2); }
+  .hero__txt { top: auto; right: auto; bottom: var(--borda); width: 38vw; min-width: 0; }
+  .hero__h1 { font-size: clamp(22px, 3.3vw, 30px); }
+  .hero__acoes { position: static; margin-top: 18px; }
+  .hero__acoes .botao { width: auto; height: 48px; }
+  .hero__lado { display: none; }
+
+  .is-vivo canvas { inset: 0 0 0 auto; width: 54%; height: 100%; }
+  .is-vivo .cuidados__palavra span { left: 73%; right: auto; top: auto; bottom: 4svh; font-size: 12vw; translate: -50% 0; }
+  .is-vivo .cuidados__txt { align-content: end; padding: 0 0 72px 24px; margin: 0; max-width: 48%; }
+  .is-vivo .cuidados__titulo { position: static; font-size: 15px; margin-bottom: 8px; }
+  .cuidado { align-self: end; max-width: none; }
+  .cuidado h3 { font-size: 30px; margin-bottom: 8px; }
+  .cuidado .corpo { font-size: 15px; line-height: 1.4; }
+  .is-vivo .cuidado .corpo { margin-bottom: 12px; }
+  .is-vivo .cuidado__obs { display: none; }
+  .cuidado .botao { width: auto; height: 46px; }
+  .is-vivo .cuidados__trilho { left: 20px; right: auto; bottom: 12px; translate: none; gap: 0; padding: 4px; }
+  .cuidados__trilho button { flex: none; height: 40px; padding: 0 10px; font-size: 13px; }
+
+  .agendar { --u: calc(100svh / 580); --mulher-h: calc(560 * var(--u)); --alto: calc(280 * var(--u)); --cobre: calc(56 * var(--u)); padding-top: 20px; }
+  .agendar__nome { left: calc(50% - 191 * var(--u)); top: calc(26 * var(--u)); font-size: calc(134 * var(--u)); }
+  .agendar__mulher { margin-left: calc(var(--mulher-w) / -2 + 40 * var(--u)); }
+  .menu { align-content: start; overflow-y: auto; padding-top: 80px; }
+  .menu__lista { grid-template-columns: 1fr 1fr; gap: 2px 24px; }
+  .menu__link, .menu__link.marca-letra { font-size: 28px; margin-top: 0; }
+}
