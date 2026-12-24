@@ -3,7 +3,7 @@
   --mulher-h: calc(860 * var(--u)); --mulher-w: calc(var(--mulher-h) * 872 / 1404); --alto: calc(420 * var(--u)); --cobre: calc(86 * var(--u)); }
 .agendar__alto { position: relative; height: var(--alto); }
 /* o nome sobe na vertical, inteiro atrás dela, como na abertura do celular */
-.agendar__nome { position: absolute; left: calc(50% - 420 * var(--u)); top: 0; color: #fff; font-size: calc(214 * var(--u)); font-weight: 800; line-height: 0.92; letter-spacing: -0.045em; white-space: nowrap; user-select: none; writing-mode: vertical-rl; rotate: 180deg; }
+.agendar__nome { position: absolute; left: calc(50% - 362 * var(--u)); top: 0; color: #fff; font-size: calc(214 * var(--u)); font-weight: 800; line-height: 0.92; letter-spacing: -0.045em; white-space: nowrap; user-select: none; writing-mode: vertical-rl; rotate: 180deg; }
 .agendar__bloco { position: relative; padding: calc(var(--mulher-h) - var(--alto) - var(--cobre)) calc(40 * var(--su)) calc(34 * var(--su)); }
 .agendar__mulher { position: absolute; left: 50%; top: calc(var(--alto) * -1); width: var(--mulher-w); max-width: none; height: var(--mulher-h); margin-left: calc(var(--mulher-w) / -2); pointer-events: none; filter: saturate(0.85); }
 .agendar__cartao {
