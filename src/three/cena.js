@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { criaAmbiente } from './ambiente.js';
 import { geometriaDenteReal } from './dente.js';
 import { materiais, geometriasEscala, ESCALA, nuvem, CORTE } from './pecas.js';
-import { suave, lerp, clamp } from './malha.js';
+import { suave, lerp, clamp, respira } from './malha.js';
 
 const faixa = (a, b, c, d, v) => suave(a, b, v) * (1 - suave(c, d, v));
 
@@ -29,21 +29,23 @@ function raizDoDente(mat) {
   return g;
 }
 
-export function criaCena(canvas) {
+export async function criaCena(canvas) {
   const leve = innerWidth < 900;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, leve ? 2 : 1.75));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.98;
+  await respira();
   const cena = new THREE.Scene();
   cena.environment = criaAmbiente(renderer);
   cena.environmentIntensity = 0.82;
+  await respira();
   const luz = new THREE.DirectionalLight('#fffaf2', 1.5); luz.position.set(-8, 14, 16); cena.add(luz);
   const cam = new THREE.PerspectiveCamera(26, 1, 1, 200);
 
   const mat = materiais();
   const dente = new THREE.Group(); cena.add(dente);
-  const gCoroa = geometriaDenteReal(leve ? { nTheta: 170, nPerfil: 150 } : { nTheta: 230, nPerfil: 190 });
+  const gCoroa = await geometriaDenteReal(leve ? { nTheta: 170, nPerfil: 150 } : { nTheta: 230, nPerfil: 190 });
   const matRaiz = mat.titanio.clone();
   matRaiz.onBeforeCompile = mat.titanio.onBeforeCompile; matRaiz.customProgramCacheKey = () => 'raiz';
   matRaiz.setValues({ color: '#e9dcc4', metalness: 0, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.4 });
@@ -51,6 +53,8 @@ export function criaCena(canvas) {
   const coroa = new THREE.Mesh(gCoroa, mat.ceramica);
   mat.pontos.size = leve ? 2.4 : 2;
   dente.add(coroa, raiz, nuvem([gCoroa], leve ? 4 : 3, mat.pontos), ...raiz.children.map((m) => nuvem([m.geometry], 1, mat.pontos)));
+
+  await respira();
 
   // tártaro: crostas pequenas no colo do dente, coladas na superfície
   const pos = gCoroa.attributes.position, nor = gCoroa.attributes.normal, cand = [];
@@ -78,6 +82,8 @@ export function criaCena(canvas) {
   const matResina = new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, transparent: true });
   const resina = carie.clone(); resina.children.forEach((m) => { m.material = matResina; }); dente.add(resina);
   const casa = carie.position.clone(), saida = new THREE.Vector3().fromBufferAttribute(nor, perto), corResina = new THREE.Color('#f7f1e2');
+
+  await respira();
 
   // escala de cor: em leque, atrás
   const escala = new THREE.Group(); cena.add(escala);
@@ -145,5 +151,11 @@ export function criaCena(canvas) {
     anel.visible = f1 + f2 > 0.01; anel.position.y = f1 > 0 ? yAnel1 : corte; anel.material.opacity = Math.max(f1, f2);
     renderer.render(cena, cam);
   }
+  // tudo o que aparece ao longo da seção já sai compilado, sem travar a página no primeiro quadro de cada cuidado
+  mede();
+  const escondidos = []; cena.traverse((o) => { if (!o.visible) { escondidos.push(o); o.visible = true; } });
+  await renderer.compileAsync(cena, cam).catch(() => {});
+  escondidos.forEach((o) => { o.visible = false; });
+  await respira();
   return { desenha, mede };
 }

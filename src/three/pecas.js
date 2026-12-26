@@ -5,7 +5,7 @@
 // alinhador (casca transparente por cima), a escala de cor (plaquinhas em volta) e a nuvem de pontos do escaneamento.
 import * as THREE from 'three';
 import { DOIS_PI, clamp, suave, lerp, distAng, indices, superficie, perfilLiso, afasta } from './malha.js';
-import { CTRL_REAL, pontoReal, geometriaDenteReal, PARAMS_ESMALTE, shaderEsmalte } from './dente.js';
+import { CTRL_REAL, pontoReal, PARAMS_ESMALTE, shaderEsmalte } from './dente.js';
 
 // medidas principais (mm)
 export const MEDIDAS = {
@@ -297,66 +297,4 @@ export function nuvem(geos, passo, mat) {
   const n = new THREE.Points(g, mat);
   n.visible = false;
   return n;
-}
-
-/** Monta o implante e as peças das demonstrações. Tudo na posição montada; o palco mexe. */
-export function criaImplante({ leve = false } = {}) {
-  const mat = materiais();
-  const raiz = new THREE.Group();
-  const SOMBRA = 1; // camada que entra na sombra
-
-  const coroa = new THREE.Group();
-  const gCoroa = geometriaDenteReal(leve ? { nTheta: 180, nPerfil: 160 } : undefined);
-  coroa.add(new THREE.Mesh(gCoroa, mat.ceramica));
-
-  const pilar = new THREE.Group();
-  const gp = geometriasPilar();
-  pilar.add(
-    new THREE.Mesh(gp.anel, mat.anodizado),
-    new THREE.Mesh(gp.colar, mat.polido),
-    new THREE.Mesh(gp.furo, mat.escuro),
-    new THREE.Mesh(gp.hex, mat.titanio),
-    new THREE.Mesh(gp.pino, mat.titanio),
-  );
-
-  const rosca = new THREE.Group();
-  const gr = geometriaRosca(leve ? { nTheta: 132, nAltura: 360 } : undefined);
-  const gt = geometriasTopoRosca();
-  rosca.add(
-    new THREE.Mesh(gr, mat.titanio),
-    new THREE.Mesh(gt.plataforma, mat.polido),
-    new THREE.Mesh(gt.encaixe, mat.escuro),
-    new THREE.Mesh(gt.fundo, mat.escuro),
-  );
-
-  // nuvem de pontos de cada peça (escaneamento), presa à peça
-  coroa.add(nuvem([gCoroa], leve ? 4 : 3, mat.pontos));
-  pilar.add(nuvem([gp.colar, gp.anel], 3, mat.pontos));
-  rosca.add(nuvem([gr], leve ? 10 : 7, mat.pontos));
-
-  // a lente e o alinhador ficam presos à coroa
-  const faceta = new THREE.Mesh(geometriaFaceta(), mat.faceta);
-  faceta.visible = false;
-  coroa.add(faceta);
-  const alinhador = new THREE.Mesh(geometriaAlinhador(), mat.alinhador);
-  alinhador.visible = false;
-  coroa.add(alinhador);
-
-  // a escala de cor: plaquinhas em roda em volta da coroa (gira à parte)
-  const escala = new THREE.Group();
-  const ge = geometriasEscala();
-  const hasteMat = new THREE.MeshPhysicalMaterial({ color: '#cfd6df', roughness: 0.35, clearcoat: 0.6 });
-  const placas = ESCALA.map(([nome, cor], i) => {
-    const pl = new THREE.Group();
-    const m = new THREE.MeshStandardMaterial({ color: cor, roughness: 0.22, transparent: true });
-    pl.add(new THREE.Mesh(ge.corpo, m));
-    pl.userData = { nome, cor: new THREE.Color(cor), mat: m };
-    escala.add(pl);
-    return pl;
-  });
-  escala.visible = false;
-  raiz.add(coroa, pilar, rosca, escala);
-
-  raiz.traverse((o) => { if (o.isMesh) o.layers.enable(SOMBRA); });
-  return { raiz, coroa, pilar, rosca, faceta, alinhador, escala, placas, hasteMat, mat, SOMBRA };
 }

@@ -214,7 +214,7 @@ html.lenis, html.lenis body { height: auto; }
   content: '';
   position: absolute;
   inset: 0;
-  background: url('/img/grao.png') 0 0 / var(--grao-tam) var(--grao-tam);
+  background: url('/img/grao.webp') 0 0 / var(--grao-tam) var(--grao-tam);
   opacity: var(--grao);
   pointer-events: none;
   border-radius: inherit;
@@ -288,7 +288,7 @@ html.lenis, html.lenis body { height: auto; }
   content: '';
   position: absolute;
   inset: 0;
-  background: url('/img/grao.png') 0 0 / var(--grao-tam) var(--grao-tam);
+  background: url('/img/grao.webp') 0 0 / var(--grao-tam) var(--grao-tam);
   opacity: var(--grao);
 }
 /* sobre a foto: o que fica direto na imagem é branco; o que mora no vidro (o bloco marcado com data-vidro e o que

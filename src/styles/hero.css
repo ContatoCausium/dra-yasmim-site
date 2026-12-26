@@ -20,8 +20,19 @@
 .hero__acoes { margin-top: max(18px, calc(26 * var(--u))); }
 .hero__lado { position: absolute; z-index: 5; right: var(--borda); bottom: var(--borda); width: max(210px, calc(250 * var(--u))); display: grid; gap: calc(20 * var(--u)); font-size: max(15px, calc(17 * var(--u))); line-height: 1.5; }
 .hero__crm { padding-top: calc(20 * var(--u)); border-top: 1px solid rgb(var(--tinta-rgb) / 0.22); }
-.js .hero:not(.is-aberto) :is(.hero__foto, .hero__nome, [data-hero]) { opacity: 0; }
-.js .hero:not(.is-aberto) .hero__nevoa { opacity: 1; }
+/* a abertura é só CSS, para não esperar o JavaScript: o texto e o nome entram na primeira pintura; a foto sai do
+   desfoque assim que chega (.foto-ok, no onload dela), e até lá fica a névoa */
+@keyframes hero-foto { from { opacity: 0.01; filter: blur(calc(20 * var(--u))); } }
+@keyframes hero-nome { from { opacity: 0; transform: translateY(calc(84 * var(--u))); filter: blur(calc(24 * var(--u))); } }
+@keyframes hero-texto { from { opacity: 0.01; transform: translateY(16px); } }
+html.js:not(.reduzido) .hero:not(.foto-ok) .hero__foto { opacity: 0; }
+html.js:not(.reduzido) .hero:not(.foto-ok) .hero__nevoa { opacity: 1; }
+.hero__nevoa { transition: opacity 0.6s linear; }
+html.js:not(.reduzido) .foto-ok .hero__foto { animation: hero-foto 1.2s var(--out) backwards; }
+html.js:not(.reduzido) .hero__letras { animation: hero-nome 1.4s var(--out) 0.05s backwards; }
+html.js:not(.reduzido) .hero__metade--b .hero__letras { animation-delay: 0.15s; }
+html.js:not(.reduzido) .hero [data-hero] { animation: hero-texto 0.9s var(--out) backwards; }
+html.js:not(.reduzido) .hero__lado [data-hero] { animation-delay: 0.2s; }
 @media (max-width: 899px) {
   .hero { padding: 8px 8px 12px; min-height: 540px; --borda: 20px; --foto-h: min(calc(508 * var(--u)), 60svh); --foto-desce: 0px; --lado: calc(-5 * var(--u)); }
   .hero__painel { border-radius: 24px; }

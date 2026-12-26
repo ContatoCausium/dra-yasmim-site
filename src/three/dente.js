@@ -9,7 +9,7 @@
 // a forma nova. A cor (marfim, mais quente no colo, mais fria nas pontas, pigmento nas fissuras) e a sombra de contato
 // ficam nos vértices; o material soma a textura fina do esmalte e a luz que atravessa a borda.
 import * as THREE from 'three';
-import { clamp, suave, lerp, distAng, superficie, perfilLiso } from './malha.js';
+import { clamp, suave, lerp, distAng, superficieAos, fatiador, perfilLiso } from './malha.js';
 
 // ---------------------------------------------------------------- mesa oclusal
 // x é mésio-distal, z é vestíbulo-lingual (+z é a vestibular, a face da frente)
@@ -226,14 +226,18 @@ const COR_FISSURA = new THREE.Color('#a68a69');
 const COR_DENTRO = new THREE.Color('#8a8580');
 const SONDAS = [[0.16, 0.45], [0.38, 0.32], [0.8, 0.23]];
 
-export function geometriaDenteReal({ nTheta = 256, nPerfil = 210 } = {}) {
+export async function geometriaDenteReal({ nTheta = 256, nPerfil = 210 } = {}) {
   const perfil = perfilLiso(CTRL_REAL, nPerfil);
-  const g = superficie(nTheta, perfil, pontoReal);
+  const f = fatiador();
+  await f.solta();
+  const g = await superficieAos(nTheta, perfil, pontoReal, f);
+  await f.solta();
   const pos = g.attributes.position, nor = g.attributes.normal;
   const cor = new Float32Array(pos.count * 3);
   const transl = new Float32Array(pos.count);
   const n = new THREE.Vector3(), nm = new THREE.Vector3(), c = new THREE.Color();
   for (let i = 0; i < pos.count; i++) {
+    if ((i & 15) === 0 && f.cheio()) await f.solta();
     const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
     if (Math.hypot(x, z) < 3.3 && y < 6.45) {
       COR_DENTRO.toArray(cor, i * 3);

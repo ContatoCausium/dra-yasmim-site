@@ -21,20 +21,28 @@ window.__tonaViva = true;
 // sem transição no primeiro quadro (a trava sai depois de dois quadros)
 requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add('assentou')));
 
-function iniciar() {
+// entre uma etapa e outra a vez volta para o navegador: ligar a página nunca segura um toque
+const respira = () => (globalThis.scheduler?.yield ? scheduler.yield() : new Promise((ok) => setTimeout(ok)));
+
+async function iniciar() {
   history.scrollRestoration = 'manual';
   const lenis = criarRolagem();
-  palavras();
-  const h = hero();
   topo();
+  hero().entra();
+  zap();
+  interacoes();
+  await respira();
+  palavras();
+  await respira();
   cuidados();
+  await respira();
   duvidas();
   compara();
-  interacoes();
+  await respira();
   const d = desliza();
+  await respira();
   vidros(document);
   revelacoes(document);
-  zap();
 
   let largura = innerWidth;
   const remede = () => { lenis?.resize(); ScrollTrigger.refresh(); d.mede(); };
@@ -52,8 +60,6 @@ function iniciar() {
     let alt = document.body.offsetHeight;
     new ResizeObserver(() => { const a = document.body.offsetHeight; if (Math.abs(a - alt) > 2) { alt = a; clearTimeout(tempo); tempo = setTimeout(remede, 120); } }).observe(document.body);
   }
-
-  h.entra();
 }
 
 iniciar();

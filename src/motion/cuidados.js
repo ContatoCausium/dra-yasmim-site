@@ -1,5 +1,6 @@
 // Os quatro cuidados: a seção fica presa e a rolagem conduz o dente (src/three/cena.js), a palavra translúcida do
-// fundo e o texto da vez. O 3D só baixa quando a seção está perto, para não pesar na abertura.
+// fundo e o texto da vez. O 3D só baixa quando a pessoa começa a usar a página e a seção está perto: a abertura não
+// paga por ele. Ele é montado em fatias curtas, para a rolagem não engasgar.
 import { REDUZIDO, limita } from './ease.js';
 import { irPara } from './rolagem.js';
 
@@ -22,9 +23,11 @@ export function cuidados() {
 
   function carrega() {
     if (pedido) return; pedido = true;
-    import('../three/cena.js').then(({ criaCena }) => { cena = criaCena(canvas); sec.classList.add('tem-3d'); }).catch(() => sec.classList.add('sem-3d'));
+    import('../three/cena.js').then(({ criaCena }) => criaCena(canvas)).then((c) => { cena = c; sec.classList.add('tem-3d'); }).catch(() => sec.classList.add('sem-3d'));
   }
-  new IntersectionObserver((e) => { if (e[0].isIntersecting) carrega(); }, { rootMargin: '120% 0px' }).observe(sec);
+  const vigia = () => { sinais.forEach((s) => removeEventListener(s, vigia)); new IntersectionObserver((e) => { if (e.at(-1).isIntersecting) carrega(); }, { rootMargin: '160% 0px' }).observe(sec); };
+  const sinais = ['scroll', 'pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown'];
+  sinais.forEach((s) => addEventListener(s, vigia, { passive: true }));
   new IntersectionObserver((e) => { visivel = e[0].isIntersecting; if (visivel) requestAnimationFrame(quadro); }).observe(sec);
   sec.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { ax = e.clientX / innerWidth - 0.5; ay = e.clientY / innerHeight - 0.5; } }, { passive: true });
 
