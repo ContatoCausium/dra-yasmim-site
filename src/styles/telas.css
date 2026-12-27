@@ -20,7 +20,7 @@
 /* celular deitado: texto à esquerda, ela (ou o dente) à direita, tudo medido pela altura */
 @media (orientation: landscape) and (max-height: 500px) {
   .hero { --u: calc(100svh / 390); --foto-h: 80svh; --foto-desce: 0px; --lado: 22vw; --borda: 24px; padding: 8px; min-height: 300px; }
-  .hero__painel { border-radius: 24px; background: radial-gradient(ellipse 50vw 90svh at 72% 60%, var(--rose-3) 0%, var(--rose-2) 42%, rgb(from var(--rose-1) r g b / 0) 100%), linear-gradient(105deg, #e6e2e2 0%, #d8d2d2 100%); }
+  .hero__painel { border-radius: 24px; background: radial-gradient(ellipse 50vw 90svh at 72% 60%, var(--salvia) 0%, #b7ccbd 44%, rgb(from var(--salvia-clara) r g b / 0) 100%), var(--borda-luz); }
   .hero__nome { display: flex; justify-content: center; align-items: flex-end; padding: 0 0 calc(var(--foto-h) * 0.6) 44vw; font-size: min(calc(118 * var(--u)), 12.4vw); }
   .hero__metade { position: static; }
   .hero__metade--b { margin-left: calc(var(--foto-h) * 0.2); }

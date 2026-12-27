@@ -1,27 +1,47 @@
-/* Cor: um rosé frio tirado do bordado vinho do jaleco. Só aqui; sem este arquivo o site volta ao cinza.
-   O tom fica do lado rosa (nunca bege) e longe do dente em 3D, que precisa ler como branco. */
+/* Cor: os verdes e o bege das artes da Dra. Yasmim. Só aqui; sem este arquivo o site volta ao cinza.
+   --verde-0 texto · --verde-1 setas e detalhes · --verde-2 números · --salvia destaque e luz · --salvia-clara fundos · --bege botão */
 :root {
-  --rose-0: #f8eef0;
-  --rose-1: #f1dfe3;
-  --rose-2: #e8d1d5;
-  --rose-3: #dfc0c6;
-  --vinho: #7b2c40;
+  --verde-0: #0e2119;
+  --verde-1: #1c3f2d;
+  --verde-2: #2f5e46;
+  --salvia: #a9c2b0;
+  --salvia-clara: #dce6de;
+  --bege: #d9b9a0;
+  --borda-luz: linear-gradient(105deg, #e4ebe5 0%, #d3ded5 100%);
+  --tinta: var(--verde-0);
+  --tinta-rgb: 14 33 25;
+  --cta: var(--bege);
+  --sobre-cta: var(--verde-0);
+  --pele-1: var(--salvia-clara);
+  --pele-4: var(--verde-2);
+  --superficie: var(--salvia-clara);
 }
-/* abertura e fecho: a luz rosé nasce atrás dela e morre no cinza das bordas */
-.hero__painel { background: radial-gradient(ellipse 62% 78% at 48% 46%, var(--rose-3) 0%, var(--rose-2) 38%, rgb(from var(--rose-1) r g b / 0) 100%), linear-gradient(105deg, #e6e2e2 0%, #d8d2d2 100%); }
-.agendar { background: radial-gradient(ellipse calc(820 * var(--u)) calc(760 * var(--u)) at 50% calc(420 * var(--u)), var(--rose-3) 0%, var(--rose-2) 40%, rgb(from var(--rose-1) r g b / 0) 100%), linear-gradient(105deg, #e6e2e2 0%, #d8d2d2 100%); }
+/* abertura e fecho: a luz sálvia nasce atrás dela */
+.hero__painel { background: radial-gradient(ellipse 66% 82% at 48% 46%, var(--salvia) 0%, #b7ccbd 40%, rgb(from var(--salvia-clara) r g b / 0) 100%), var(--borda-luz); }
+.agendar { background: radial-gradient(ellipse calc(860 * var(--u)) calc(800 * var(--u)) at 50% calc(420 * var(--u)), var(--salvia) 0%, #b7ccbd 42%, rgb(from var(--salvia-clara) r g b / 0) 100%), var(--borda-luz); }
 /* seções do meio */
-.etapas__painel { background: linear-gradient(160deg, var(--rose-0) 0%, var(--rose-1) 100%); }
-.etapas__lista li { border-top-color: rgb(from var(--vinho) r g b / 0.26); }
-.etapas__n { color: var(--vinho); }
-.manifesto__fundo { color: #f7eaed; }
-/* detalhes em vinho */
-.titulo .marca-letra, .agendar__titulo .marca-letra, .manifesto__marca, .hero__h1 b, .cuidados__titulo b { color: var(--vinho); }
-.duvida__p[aria-expanded='true'] .mais, .cuidados__trilho .is-ativo { background: var(--vinho); }
-::selection { background: var(--vinho); }
+.cuidados { background: linear-gradient(180deg, var(--fundo) 0, var(--salvia-clara) 12%, #cddbd1 88%, var(--fundo) 100%); }
+.etapas__painel { background: var(--salvia-clara); }
+.etapas__lista li { border-top-color: rgb(from var(--verde-2) r g b / 0.34); }
+.etapas__n { color: var(--verde-2); }
+.manifesto__fundo { color: #e6ede7; }
+.compara__t { background: var(--salvia-clara); color: var(--verde-0); }
+/* destaques sobre fundo claro */
+.titulo .marca-letra, .manifesto__marca, .cuidados__titulo b { color: var(--verde-2); }
+.hero__h1 b { color: var(--verde-1); }
+.duvida__p[aria-expanded='true'] .mais, .cuidados__trilho .is-ativo { background: var(--verde-1); }
+::selection { background: var(--verde-1); }
+/* botão bege, texto quase preto, seta no verde escuro */
+.botao__seta { background: var(--verde-1); color: #fff; }
 :where(html:not(.is-scrolling):not(.toque)) .botao:not(.botao--claro):hover,
-.botao:not(.botao--claro).is-tocado, .botao:not(.botao--claro):active { background: var(--vinho); }
+.botao:not(.botao--claro).is-tocado, .botao:not(.botao--claro):active { background: #e3c9b5; }
+/* cartão de agendamento: verde escuro, com o destaque do título em sálvia */
+.agendar__cartao { --fg-2: rgb(220 230 222 / 0.9); background: var(--verde-1); color: #fff; }
+.agendar__titulo .marca-letra { color: var(--salvia); }
+.agendar__soares { filter: brightness(0) invert(1); opacity: 0.92; }
+.agendar__acoes .pequeno, .agendar__dados dt { color: var(--salvia-clara); }
+.agendar__dados > div { border-top-color: rgb(from var(--salvia) r g b / 0.34); }
 @media (max-width: 899px) {
-  .hero__painel { background: radial-gradient(ellipse 105% 62% at 50% 50%, var(--rose-3) 0%, var(--rose-2) 42%, rgb(from var(--rose-1) r g b / 0) 100%), linear-gradient(105deg, #e6e2e2 0%, #d8d2d2 100%); }
-  .agendar { background: radial-gradient(ellipse calc(400 * var(--u)) calc(480 * var(--u)) at 50% calc(250 * var(--u)), var(--rose-3) 0%, var(--rose-2) 42%, rgb(from var(--rose-1) r g b / 0) 100%), linear-gradient(105deg, #e6e2e2 0%, #d8d2d2 100%); }
+  .hero__painel { background: radial-gradient(ellipse 110% 66% at 50% 50%, var(--salvia) 0%, #b7ccbd 44%, rgb(from var(--salvia-clara) r g b / 0) 100%), var(--borda-luz); }
+  .agendar { background: radial-gradient(ellipse calc(420 * var(--u)) calc(500 * var(--u)) at 50% calc(250 * var(--u)), var(--salvia) 0%, #b7ccbd 44%, rgb(from var(--salvia-clara) r g b / 0) 100%), var(--borda-luz); }
 }
