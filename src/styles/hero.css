@@ -16,7 +16,7 @@
 .hero__metade--b { left: calc(50% + var(--lado) + 104 * var(--u)); }
 .hero__letras { display: block; }
 .hero__txt { position: absolute; z-index: 5; left: var(--borda); bottom: var(--borda); width: calc(50% + var(--lado) - 334 * var(--u) - var(--borda)); min-width: 250px; }
-.hero__h1 { font-size: max(24px, calc(34 * var(--u))); font-weight: 300; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
+.hero__h1 { font-size: max(24px, calc(34 * var(--u))); font-weight: 450; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
 .hero__acoes { margin-top: max(18px, calc(26 * var(--u))); }
 .hero__lado { position: absolute; z-index: 5; right: var(--borda); bottom: var(--borda); width: max(210px, calc(250 * var(--u))); display: grid; gap: calc(20 * var(--u)); font-size: max(15px, calc(17 * var(--u))); line-height: 1.5; }
 .hero__crm { padding-top: calc(20 * var(--u)); border-top: 1px solid rgb(var(--tinta-rgb) / 0.22); }
