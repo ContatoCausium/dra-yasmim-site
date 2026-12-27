@@ -114,15 +114,16 @@ export async function criaCena(canvas) {
   const mm = new THREE.Matrix4(), esc = new THREE.Vector3();
   const giro = [[0, -0.75], [0.9, 0.25], [1.25, 0.02], [1.85, 0.02], [2.5, 0.5], [3.2, 0.9], [4, 1.9]];
   const chave = (v) => { for (let i = 1; i < giro.length; i++) if (v <= giro[i][0]) return lerp(giro[i - 1][1], giro[i][1], suave(giro[i - 1][0], giro[i][0], v)); return giro.at(-1)[1]; };
-  let L = 0, H = 0;
+  let L = 0, H = 0, cheio = false; // cheio: o quadro ocupa a tela toda (computador); no celular deitado é só a metade direita
 
   function mede() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h || (w === L && h === H)) return;
     L = w; H = h; renderer.setSize(w, h, false);
-    cam.aspect = w / h; cam.position.set(0, 3, innerWidth >= 900 ? Math.max(60, 47 / cam.aspect) : Math.max(52, 41 / cam.aspect)); cam.lookAt(0, 0.6, 0);
+    cheio = innerWidth >= 900 && w > innerWidth * 0.8;
+    cam.aspect = w / h; cam.position.set(0, 3, cheio ? Math.max(60, 47 / cam.aspect) : Math.max(52, 41 / cam.aspect)); cam.lookAt(0, 0.6, 0);
     // no computador o quadro ocupa a tela toda e o dente mora à direita do texto
-    if (innerWidth >= 900) cam.setViewOffset(w, h, -w * 0.17, 0, w, h); else cam.clearViewOffset();
+    if (cheio) cam.setViewOffset(w, h, -w * 0.17, 0, w, h); else cam.clearViewOffset();
     cam.updateProjectionMatrix();
   }
 
@@ -151,12 +152,12 @@ export async function criaCena(canvas) {
     matRaiz.color.copy(corRaiz).lerp(corRaizNova, branco);
     const abre = suave(2.02, 2.3, v) * (1 - suave(2.86, 3.02, v));
     escala.visible = abre > 0.001;
-    const raioE = (innerWidth < 900 ? 9.5 : cam.aspect > 1.55 ? 13 : 10.5);
+    const raioE = (!cheio ? 9.5 : cam.aspect > 1.55 ? 13 : 10.5);
     placas.forEach((p, i) => {
       const u = i / (placas.length - 1) - 0.5, a = u * 2.35 * abre;
       const na = clamp(1 - Math.abs(branco * (placas.length - 1) - i), 0, 1);
-      p.position.set(Math.sin(a) * raioE, (innerWidth >= 900 ? -9.5 : -2.5) + Math.cos(a) * raioE * 0.78 + na * 0.9, -8);
-      p.rotation.z = -a; p.scale.setScalar((innerWidth >= 900 ? 1 : 0.72) * (0.7 + na * 0.16) * (0.6 + 0.4 * abre)); p.material.opacity = abre;
+      p.position.set(Math.sin(a) * raioE, (cheio ? -9.5 : -2.5) + Math.cos(a) * raioE * 0.78 + na * 0.9, -8);
+      p.rotation.z = -a; p.scale.setScalar((cheio ? 1 : 0.72) * (0.7 + na * 0.16) * (0.6 + 0.4 * abre)); p.material.opacity = abre;
     });
 
     // extrair: o exame. A luz desce e mostra o dente em pontos por um instante; sobe e ele volta inteiro, branco
