@@ -31,7 +31,7 @@
   .hero__lado { display: none; }
 
   .is-vivo canvas { inset: 0 0 0 auto; width: 54%; height: 100%; }
-  .is-vivo .cuidados__palavra span { left: 73%; right: auto; top: auto; bottom: 4svh; font-size: 12vw; translate: -50% 0; }
+  .is-vivo .cuidados__palavra span { --f: min(12vw, 34svh); left: 73%; right: auto; top: 14svh; width: calc(var(--f) * 3.7); margin-left: calc(var(--f) * -1.85); justify-content: space-between; }
   .is-vivo .cuidados__txt { align-content: end; padding: 0 0 72px 24px; margin: 0; max-width: 48%; }
   .is-vivo .cuidados__titulo { position: static; font-size: 15px; margin-bottom: 8px; }
   .cuidado { align-self: end; max-width: none; }

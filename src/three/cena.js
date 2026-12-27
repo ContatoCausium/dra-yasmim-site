@@ -1,10 +1,10 @@
 // O dente que conta os quatro cuidados. Tudo sai de um número só, o avanço da rolagem (0 a 4), então ir e voltar
-// dá sempre o mesmo quadro: 0 limpar, 1 restaurar, 2 clarear, 3 extrair (planejar).
+// dá sempre o mesmo quadro: 0 limpar, 1 restaurar, 2 clarear, 3 extrair (exame: vira pontos e volta).
 // A coroa, a lâmina, a escala de cor e o corte em pontos vêm da template Alvio; a raiz, o tártaro e a cárie são daqui.
 import * as THREE from 'three';
 import { criaAmbiente } from './ambiente.js';
 import { geometriaDenteReal } from './dente.js';
-import { materiais, geometriasEscala, ESCALA, nuvem, CORTE } from './pecas.js';
+import { materiais, geometriasEscala, ESCALA, nuvem, CORTE, COBALTO } from './pecas.js';
 import { suave, lerp, clamp, respira } from './malha.js';
 
 const faixa = (a, b, c, d, v) => suave(a, b, v) * (1 - suave(c, d, v));
@@ -27,6 +27,21 @@ function raizDoDente(mat) {
     g.add(new THREE.Mesh(geo, mat));
   }
   return g;
+}
+
+/** pontos sorteados por igual na superfície (os vértices da raiz são poucos e formariam listras) */
+function salpica(geo, total) {
+  const p = geo.attributes.position, ix = geo.index, a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), areas = [], pts = [];
+  const le = (k) => { a.fromBufferAttribute(p, ix.getX(k)); b.fromBufferAttribute(p, ix.getX(k + 1)).sub(a); c.fromBufferAttribute(p, ix.getX(k + 2)).sub(a); };
+  let soma = 0, sem = 5; const rnd = () => { sem = (sem * 16807) % 2147483647; return sem / 2147483647; }, u = new THREE.Vector3();
+  for (let k = 0; k < ix.count; k += 3) { le(k); soma += u.crossVectors(b, c).length(); areas.push(soma); }
+  let t = 0;
+  for (let i = 0; i < total; i++) {
+    const alvo = ((i + rnd()) / total) * soma; while (areas[t] < alvo && t < areas.length - 1) t++;
+    le(t * 3); let r = rnd(), s = rnd(); if (r + s > 1) { r = 1 - r; s = 1 - s; }
+    u.copy(a).addScaledVector(b, r).addScaledVector(c, s); pts.push(u.x, u.y, u.z);
+  }
+  return new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
 }
 
 export async function criaCena(canvas) {
@@ -52,7 +67,8 @@ export async function criaCena(canvas) {
   const raiz = raizDoDente(matRaiz);
   const coroa = new THREE.Mesh(gCoroa, mat.ceramica);
   mat.pontos.size = leve ? 2.4 : 2;
-  dente.add(coroa, raiz, nuvem([gCoroa], leve ? 4 : 3, mat.pontos), ...raiz.children.map((m) => nuvem([m.geometry], 1, mat.pontos)));
+  dente.add(coroa, raiz, nuvem([gCoroa], leve ? 4 : 3, mat.pontos, (x, y, z) => Math.hypot(x, z) < 3.4 && y < 6.5), // sem a cavidade de dentro
+    ...raiz.children.map((m, i) => nuvem([salpica(m.geometry, (i ? 1500 : 1100) * (leve ? 0.7 : 1))], 1, mat.pontos, (x, y) => i > 0 && y > -0.6)));
 
   await respira();
 
@@ -94,7 +110,7 @@ export async function criaCena(canvas) {
   const anel = new THREE.Mesh(new THREE.TorusGeometry(7.4, 0.07, 12, 140), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true }));
   anel.rotation.x = Math.PI / 2; cena.add(anel);
 
-  const corVelha = new THREE.Color('#e8d3a4'), corMedia = new THREE.Color('#f3e6cb'), corNova = new THREE.Color('#ffffff');
+  const corVelha = new THREE.Color('#e8d3a4'), corMedia = new THREE.Color('#f3e6cb'), corNova = new THREE.Color('#ffffff'), corRaiz = new THREE.Color('#e9dcc4'), corRaizNova = new THREE.Color('#f3ede2');
   const mm = new THREE.Matrix4(), esc = new THREE.Vector3();
   const giro = [[0, -0.75], [0.9, 0.25], [1.25, 0.02], [1.85, 0.02], [2.5, 0.5], [3.2, 0.9], [4, 1.9]];
   const chave = (v) => { for (let i = 1; i < giro.length; i++) if (v <= giro[i][0]) return lerp(giro[i - 1][1], giro[i][1], suave(giro[i - 1][0], giro[i][0], v)); return giro.at(-1)[1]; };
@@ -104,7 +120,7 @@ export async function criaCena(canvas) {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h || (w === L && h === H)) return;
     L = w; H = h; renderer.setSize(w, h, false);
-    cam.aspect = w / h; cam.position.set(0, 3, Math.max(52, 41 / cam.aspect)); cam.lookAt(0, 0.6, 0);
+    cam.aspect = w / h; cam.position.set(0, 3, innerWidth >= 900 ? Math.max(60, 47 / cam.aspect) : Math.max(52, 41 / cam.aspect)); cam.lookAt(0, 0.6, 0);
     // no computador o quadro ocupa a tela toda e o dente mora à direita do texto
     if (innerWidth >= 900) cam.setViewOffset(w, h, -w * 0.17, 0, w, h); else cam.clearViewOffset();
     cam.updateProjectionMatrix();
@@ -132,23 +148,25 @@ export async function criaCena(canvas) {
     // clarear
     const branco = suave(2.3, 2.78, v);
     mat.ceramica.color.copy(corVelha).lerp(corMedia, sobe * 0.7).lerp(corNova, branco);
+    matRaiz.color.copy(corRaiz).lerp(corRaizNova, branco);
     const abre = suave(2.02, 2.3, v) * (1 - suave(2.86, 3.02, v));
     escala.visible = abre > 0.001;
-    const raioE = (innerWidth >= 900 ? 13 : 9.5);
+    const raioE = (innerWidth < 900 ? 9.5 : cam.aspect > 1.55 ? 13 : 10.5);
     placas.forEach((p, i) => {
       const u = i / (placas.length - 1) - 0.5, a = u * 2.35 * abre;
       const na = clamp(1 - Math.abs(branco * (placas.length - 1) - i), 0, 1);
-      p.position.set(Math.sin(a) * raioE, -2.5 + Math.cos(a) * raioE * 0.78 + na * 0.9, -8);
+      p.position.set(Math.sin(a) * raioE, (innerWidth >= 900 ? -9.5 : -2.5) + Math.cos(a) * raioE * 0.78 + na * 0.9, -8);
       p.rotation.z = -a; p.scale.setScalar((innerWidth >= 900 ? 1 : 0.72) * (0.7 + na * 0.16) * (0.6 + 0.4 * abre)); p.material.opacity = abre;
     });
 
-    // extrair: o planejamento, o dente vira pontos de cima para baixo
-    const corte = lerp(13, -11.5, suave(3.18, 3.86, v));
-    CORTE.ligado.value = v > 3.1 ? 1 : 0; CORTE.y.value = corte;
-    dente.children.forEach((o) => { if (o.isPoints) o.visible = v > 3.1; });
+    // extrair: o exame. A luz desce e mostra o dente em pontos por um instante; sobe e ele volta inteiro, branco
+    const corte = lerp(13, -11.5, suave(3.12, 3.42, v) * (1 - suave(3.52, 3.82, v)));
+    const exame = v > 3.08 && v < 3.86;
+    CORTE.ligado.value = exame ? 1 : 0; CORTE.y.value = corte;
+    dente.children.forEach((o) => { if (o.isPoints) o.visible = exame; });
 
-    const f1 = faixa(0.12, 0.24, 0.78, 0.86, v), f2 = faixa(3.12, 3.2, 3.84, 3.92, v);
-    anel.visible = f1 + f2 > 0.01; anel.position.y = f1 > 0 ? yAnel1 : corte; anel.material.opacity = Math.max(f1, f2);
+    const f1 = faixa(0.12, 0.24, 0.78, 0.86, v), f2 = faixa(3.08, 3.16, 3.78, 3.85, v);
+    anel.visible = f1 + f2 > 0.01; anel.position.y = f1 > 0 ? yAnel1 : corte; anel.material.opacity = f1 > 0 ? f1 : f2 * suave(-11, -8.5, corte); anel.material.color.copy(f1 > 0 ? corNova : COBALTO);
     renderer.render(cena, cam);
   }
   // tudo o que aparece ao longo da seção já sai compilado, sem travar a página no primeiro quadro de cada cuidado

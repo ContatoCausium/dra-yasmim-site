@@ -231,7 +231,7 @@ function patch(m, { borda = false, corte = null, extra = null, chave = '' } = {}
   return m;
 }
 
-export const COBALTO = new THREE.Color('#6b6964');
+export const COBALTO = new THREE.Color('#2f5e46'); // o verde médio da paleta
 
 export function materiais() {
   // o esmalte da coroa (dente.js): marfim nos vértices, verniz, luz quente que atravessa a borda
@@ -278,15 +278,15 @@ export const ESCALA = [
   ['B1', '#f2ebdb'], ['BL2', '#f7f3ea'], ['BL1', '#fbfaf6'],
 ];
 
-/** pontos tirados dos vértices de uma geometria (um a cada `passo`) */
-export function nuvem(geos, passo, mat) {
+/** pontos tirados dos vértices de uma geometria (um a cada `passo`); `fora(x, y, z)` deixa de lado o que não se vê */
+export function nuvem(geos, passo, mat, fora = () => false) {
   const pts = [];
   let semente = 7;
   const sorteio = () => { semente = (semente * 16807) % 2147483647; return semente / 2147483647; };
   for (const g of geos) {
     const p = g.attributes.position;
     for (let i = 0; i < p.count; i++) {
-      if (sorteio() > 1 / passo) continue;
+      if (sorteio() > 1 / passo || fora(p.getX(i), p.getY(i), p.getZ(i))) continue;
       // um tico de ruído: nuvem de scanner, não malha
       const j = () => (sorteio() - 0.5) * 0.06;
       pts.push(p.getX(i) + j(), p.getY(i) + j(), p.getZ(i) + j());

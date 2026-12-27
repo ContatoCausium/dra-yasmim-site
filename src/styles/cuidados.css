@@ -1,15 +1,18 @@
 /* Os quatro cuidados: a seção fica presa enquanto o dente muda com a rolagem */
 .cuidados { position: relative; background: linear-gradient(180deg, var(--fundo) 0, #e2e1de 12%, #d9d8d4 88%, var(--fundo) 100%); }
-.cuidados.is-vivo { height: 560svh; }
+.cuidados.is-vivo { height: 420svh; }
 .cuidados__palco { position: relative; }
 .is-vivo .cuidados__palco { position: sticky; top: 0; height: 100svh; overflow: clip; }
 .cuidados canvas { display: none; }
 .is-vivo canvas { display: block; position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s var(--out); }
 .tem-3d canvas { opacity: 1; }
 .cuidados__palavra span { display: none; }
-.is-vivo .cuidados__palavra span { display: block; position: absolute; right: 2vw; bottom: 1svh; font-size: min(25vw, 44svh); font-weight: 800; line-height: 1; letter-spacing: -0.05em; color: #fff; opacity: 0; transform: translate3d(6vw, 0, 0); transition: opacity 0.7s var(--out), transform 1.2s var(--out); white-space: nowrap; }
+/* a palavra mora atrás da coroa, no eixo do dente (67% da tela). As quatro têm a mesma letra e a mesma largura: as duas
+   metades vão para as pontas e o dente ocupa o vão, como o nome dela na abertura */
+.cuidados__palavra i { font-style: normal; }
+.is-vivo .cuidados__palavra span { --f: min(15vw, 34svh); display: flex; justify-content: space-between; position: absolute; left: 67%; top: 17svh; width: calc(var(--f) * 3.7); margin-left: calc(var(--f) * -1.85); font-size: var(--f); font-weight: 800; line-height: 1; letter-spacing: -0.05em; color: #fff; opacity: 0; transform: translate3d(6vw, 0, 0); transition: opacity 0.7s var(--out), transform 1.2s var(--out); white-space: nowrap; }
 .is-vivo .cuidados__palavra .is-antes { transform: translate3d(-6vw, 0, 0); }
-.is-vivo .cuidados__palavra .is-ativo { opacity: 0.8; transform: none; }
+.is-vivo .cuidados__palavra .is-ativo { opacity: 0.92; transform: none; }
 .cuidados__txt { position: relative; z-index: 2; max-width: calc(var(--largura) + 2 * var(--ms)); margin: 0 auto; padding: 80px var(--ms); }
 .is-vivo .cuidados__txt { height: 100%; padding-block: 0; display: grid; align-content: center; pointer-events: none; }
 .cuidados__titulo { font-size: calc(22 * var(--su)); font-weight: 300; letter-spacing: -0.015em; margin-bottom: calc(36 * var(--su)); }
@@ -29,8 +32,8 @@
 .cuidados__trilho .is-ativo { background: var(--tinta); color: #fff; }
 .cuidados__trilho button:focus-visible { border-radius: 999px; }
 @media (max-width: 899px) {
-  .is-vivo canvas { width: 100%; height: 54svh; inset: 6svh 0 auto; }
-  .is-vivo .cuidados__palavra span { right: auto; left: 50%; bottom: auto; top: 25svh; font-size: 20vw; translate: -50% 0; }
+  .is-vivo canvas { width: 100%; height: 50svh; inset: 11svh 0 auto; }
+  .is-vivo .cuidados__palavra span { --f: min(24.5vw, 16svh); left: 0; right: 0; top: 7.5svh; width: auto; margin: 0; justify-content: center; }
   .cuidados__titulo { font-size: 17px; margin-bottom: 0; }
   .is-vivo .cuidados__titulo { position: absolute; top: 26px; left: 20px; }
   .is-vivo .cuidados__txt { align-content: end; padding-bottom: 92px; }
