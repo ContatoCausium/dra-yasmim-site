@@ -50,9 +50,15 @@
   .compara { aspect-ratio: 1080 / 580; }
   .caso__foto { aspect-ratio: auto; }
 
-  .agendar { --u: calc(100svh / 530); --mulher-h: calc(506 * var(--u)); --alto: calc(250 * var(--u)); --cobre: calc(40 * var(--u)); padding-top: 20px; }
-  .agendar__nome { left: calc(50% - 191 * var(--u)); top: calc(30 * var(--u)); font-size: calc(122 * var(--u)); }
-  .agendar__mulher { margin-left: calc(var(--mulher-w) / -2 + 34 * var(--u)); }
+  .agendar { --ela-h: 82svh; --ela-w: calc(var(--ela-h) * 0.78); min-height: 0; padding-top: 24px; }
+  .agendar__palco { grid-template-columns: minmax(0, 1fr) var(--ela-w); gap: 28px; }
+  .agendar__titulo { font-size: min(7vw, 15svh); }
+  .agendar__chamada { gap: 12px; }
+  .agendar__chamada .corpo { font-size: 15px; }
+  .agendar__acoes, .agendar__acoes .botao { width: auto; }
+  .agendar__acoes .botao { height: 50px; font-size: 15px; }
+  .agendar__acoes .botao__seta { width: 36px; height: 36px; }
+  .agendar__nome { bottom: -0.158em; font-size: 27vw; }
   .menu { align-content: start; overflow-y: auto; padding-top: 80px; }
   .menu__lista { grid-template-columns: 1fr 1fr; gap: 2px 24px; }
   .menu__link, .menu__link.marca-letra { font-size: 28px; margin-top: 0; }

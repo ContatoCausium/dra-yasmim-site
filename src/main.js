@@ -11,6 +11,7 @@ import { cuidados } from './motion/cuidados.js';
 import { desliza } from './motion/desliza.js';
 import { duvidas } from './motion/duvidas.js';
 import { compara } from './motion/compara.js';
+import { sobe } from './motion/sobe.js';
 import { zap } from './motion/zap.js';
 import { interacoes } from './motion/interacoes.js';
 import './motion/rolando.js';
@@ -38,6 +39,7 @@ async function iniciar() {
   await respira();
   duvidas();
   compara();
+  sobe();
   await respira();
   const d = desliza();
   await respira();

@@ -16,9 +16,8 @@
   --pele-4: var(--verde-2);
   --superficie: var(--salvia-clara);
 }
-/* abertura e fecho: a luz sálvia nasce atrás dela */
+/* abertura: a luz sálvia nasce atrás dela */
 .hero__painel { background: radial-gradient(ellipse 66% 82% at 48% 46%, var(--salvia) 0%, #b7ccbd 40%, rgb(from var(--salvia-clara) r g b / 0) 100%), var(--borda-luz); }
-.agendar { background: radial-gradient(ellipse calc(860 * var(--u)) calc(800 * var(--u)) at 50% calc(420 * var(--u)), var(--salvia) 0%, #b7ccbd 42%, rgb(from var(--salvia-clara) r g b / 0) 100%), var(--borda-luz); }
 /* seções do meio */
 .cuidados { background: linear-gradient(180deg, var(--fundo) 0, var(--salvia-clara) 12%, #cddbd1 88%, var(--fundo) 100%); }
 .etapas__painel { background: var(--salvia-clara); }
@@ -35,13 +34,6 @@
 .botao__seta { background: var(--verde-1); color: #fff; }
 :where(html:not(.is-scrolling):not(.toque)) .botao:not(.botao--claro):hover,
 .botao:not(.botao--claro).is-tocado, .botao:not(.botao--claro):active { background: #e3c9b5; }
-/* cartão de agendamento: verde escuro, com o destaque do título em sálvia */
-.agendar__cartao { --fg-2: rgb(220 230 222 / 0.9); background: var(--verde-1); color: #fff; }
-.agendar__titulo .marca-letra { color: var(--salvia); }
-.agendar__soares { filter: brightness(0) invert(1); opacity: 0.92; }
-.agendar__acoes .pequeno, .agendar__dados dt { color: var(--salvia-clara); }
-.agendar__dados > div { border-top-color: rgb(from var(--salvia) r g b / 0.34); }
 @media (max-width: 899px) {
   .hero__painel { background: radial-gradient(ellipse 110% 66% at 50% 50%, var(--salvia) 0%, #b7ccbd 44%, rgb(from var(--salvia-clara) r g b / 0) 100%), var(--borda-luz); }
-  .agendar { background: radial-gradient(ellipse calc(420 * var(--u)) calc(500 * var(--u)) at 50% calc(250 * var(--u)), var(--salvia) 0%, #b7ccbd 44%, rgb(from var(--salvia-clara) r g b / 0) 100%), var(--borda-luz); }
 }

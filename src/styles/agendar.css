@@ -1,65 +1,58 @@
-/* Fecho: o mesmo desenho da abertura, com o retrato dela; o cartão de agendamento cobre o pé da foto */
-.agendar { position: relative; margin: 12px; padding: calc(70 * var(--u)) 0 0; border-radius: 32px; background: linear-gradient(105deg, var(--painel-luz) 0%, var(--painel) 100%); overflow: clip;
-  --mulher-h: calc(866 * var(--u)); --mulher-w: calc(var(--mulher-h) * 920 / 1414); --alto: calc(420 * var(--u)); --cobre: calc(86 * var(--u)); }
-.agendar__alto { position: relative; height: var(--alto); }
-/* o nome sobe na vertical, inteiro atrás dela, como na abertura do celular */
-.agendar__nome { position: absolute; left: calc(50% - 362 * var(--u)); top: 0; color: #fff; font-size: calc(214 * var(--u)); font-weight: 800; line-height: 0.92; letter-spacing: -0.045em; white-space: nowrap; user-select: none; writing-mode: vertical-rl; rotate: 180deg; }
-.agendar__bloco { position: relative; padding: calc(var(--mulher-h) - var(--alto) - var(--cobre)) calc(40 * var(--su)) calc(34 * var(--su)); }
-.agendar__mulher { position: absolute; left: 50%; top: calc(var(--alto) * -1); width: var(--mulher-w); max-width: none; height: var(--mulher-h); margin-left: calc(var(--mulher-w) / -2); pointer-events: none; filter: saturate(0.85); }
-.agendar__cartao {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: calc(48 * var(--su));
-  align-items: end;
-  max-width: var(--largura);
-  margin: 0 auto;
-  padding: calc(48 * var(--su));
-  border-radius: var(--raio);
-  background: var(--fundo);
-  color: var(--tinta);
-  box-shadow: 0 40px 80px -40px rgb(var(--tinta-rgb) / 0.5);
-}
-.agendar__chamada { display: grid; gap: calc(20 * var(--su)); justify-items: start; }
-.agendar__titulo { font-size: calc(74 * var(--su)); line-height: 1.02; font-weight: 300; letter-spacing: -0.03em; text-wrap: balance; }
-.agendar__titulo .marca-letra { white-space: nowrap; letter-spacing: -0.03em; }
-.agendar__chamada .corpo { max-width: 40ch; }
-.agendar__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 6px; }
-.agendar__acoes .pequeno { color: rgb(var(--tinta-rgb) / 0.84); }
-.agendar__dados { display: grid; gap: 0; margin: 0; }
-.agendar__dados > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid rgb(var(--tinta-rgb) / 0.12); }
-.agendar__dados dt { font-size: 14px; color: rgb(var(--tinta-rgb) / 0.84); padding-top: 2px; }
-.agendar__dados dd { font-size: 16px; line-height: 1.5; letter-spacing: -0.008em; }
+/* Fecho: o único momento escuro do site. À esquerda a pergunta e o botão; à direita ela, recortada e solta como na
+   abertura, com o nome gigante atrás e uma luz sálvia que separa o cabelo escuro do fundo. No computador, tudo cabe numa tela. */
+.agendar { --ela-h: clamp(380px, calc(100svh - 292px), 760px); --ela-w: calc(var(--ela-h) * 0.78);
+  position: relative; display: grid; align-content: end; margin: 12px; min-height: calc(100svh - 24px); padding: calc(40 * var(--su)) max(var(--ms), calc((100vw - 24px - var(--largura)) / 2)) 26px; border-radius: 32px; overflow: clip; isolation: isolate;
+  background: var(--verde-1); color: #fff; --fg-2: rgb(220 230 222 / 0.92); }
+.agendar__palco { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--ela-w); gap: calc(56 * var(--su)); align-items: center; }
+.agendar__nome { position: absolute; z-index: -1; left: 50%; bottom: -0.158em; translate: -50% 0; font-size: min(27vw, 62svh); font-weight: 800; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; color: rgb(from var(--salvia) r g b / 0.14); user-select: none; pointer-events: none; }
+.agendar__chamada { position: relative; z-index: 1; display: grid; gap: calc(24 * var(--su)); justify-items: start; }
+.agendar__titulo { font-size: min(calc(104 * var(--su)), 15svh); line-height: 0.98; font-weight: 300; letter-spacing: -0.035em; }
+.agendar__titulo .marca-letra { display: block; letter-spacing: -0.035em; color: var(--salvia); }
+.agendar__chamada .corpo { max-width: 36ch; font-size: calc(20 * var(--su)); }
+.agendar__acoes { margin-top: 8px; }
+.agendar__acoes .botao { height: 60px; padding-left: 28px; font-size: 17px; gap: 18px; }
+.agendar__acoes .botao__seta { width: 44px; height: 44px; }
+/* ela sobe com a rolagem e a luz acende (--sobe, de 0 a 1, em motion/sobe.js); o pé da cena corta a foto */
+.agendar__ela { position: relative; height: var(--ela-h); clip-path: inset(-100vh -100vw 0); }
+.agendar__ela::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 40%; width: calc(var(--ela-h) * 1.5); aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, rgb(from var(--salvia) r g b / 0.95) 0%, rgb(from var(--salvia) r g b / 0.72) 34%, rgb(from var(--salvia) r g b / 0.24) 68%, rgb(from var(--salvia) r g b / 0) 100%); opacity: var(--sobe, 1); }
+.agendar__mulher { position: absolute; left: 50%; top: 0; height: calc(var(--ela-h) * 1.2); width: auto; max-width: none; filter: saturate(0.9); transform: translate3d(-50%, calc((1 - var(--sobe, 1)) * 26%), 0); }
 
-.rodape {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 32px;
-  max-width: var(--largura);
-  margin: calc(34 * var(--su)) auto 0;
-}
-.rodape__marca { width: 64px; height: 64px; border-radius: 16px; transition: transform var(--dur-s) var(--out); }
+.agendar__dados { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr); gap: 32px; margin: 0; padding: 22px 0; border-block: 1px solid rgb(from var(--salvia) r g b / 0.3); }
+.agendar__dados dt { font-size: 14px; color: var(--salvia); margin-bottom: 6px; }
+.agendar__dados dd { margin: 0; display: flex; align-items: center; gap: 22px; font-size: 16px; line-height: 1.5; letter-spacing: -0.008em; }
+.agendar__soares { width: 104px; height: auto; filter: brightness(0) invert(1); opacity: 0.92; }
+
+.rodape { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 28px; margin-top: 20px; }
+.rodape__marca { width: 56px; height: 56px; border-radius: 16px; border-color: rgb(from var(--salvia) r g b / 0.45); transition: transform var(--dur-s) var(--out); }
+.rodape__marca img { width: 35px; filter: brightness(0) invert(1); }
 :where(html:not(.is-scrolling):not(.toque)) .rodape__marca:hover { transform: scale(1.04); }
 .rodape__marca:active { transform: scale(0.95); }
 .rodape__menu { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 15px; }
-.rodape__legal { opacity: 0.82; text-align: right; max-width: 40ch; }
-.rodape__marca img { width: 40px; }
+.rodape__legal { color: var(--salvia-clara); text-align: right; }
 
-
-.agendar__soares { width: 128px; margin: 0 0 8px; filter: grayscale(1); opacity: 0.8; }
+/* monitor grande: a cena cresce junto, para não sobrar vazio */
+@media (min-width: 1900px) and (min-height: 1150px) {
+  .agendar { --ela-h: clamp(760px, calc(100svh - 330px), 1120px); --largura: 1720px; }
+  .agendar__titulo { font-size: 154px; }
+  .agendar__chamada { gap: 34px; }
+  .agendar__chamada .corpo { font-size: 28px; }
+  .agendar__acoes .botao { height: 72px; font-size: 20px; padding: 0 10px 0 34px; }
+  .agendar__acoes .botao__seta { width: 52px; height: 52px; }
+}
 @media (max-width: 899px) {
-  .agendar { margin: 8px; padding-top: 34px; border-radius: 24px; --mulher-h: calc(506 * var(--u)); --alto: calc(250 * var(--u)); --cobre: calc(40 * var(--u)); }
-  .agendar__nome { left: calc(4 * var(--u)); top: calc(30 * var(--u)); font-size: calc(122 * var(--u)); }
-  .agendar__mulher { margin-left: calc(var(--mulher-w) / -2 + 34 * var(--u)); }
-  .agendar__bloco { padding-left: 10px; padding-right: 10px; padding-bottom: 26px; }
-  .agendar__cartao { grid-template-columns: 1fr; gap: 26px; padding: 26px 20px; }
-  .agendar__titulo { font-size: 44px; }
+  .agendar { --ela-w: min(84vw, 440px); --ela-h: calc(var(--ela-w) * 1.26); margin: 8px; min-height: 0; padding: 56px 20px 26px; border-radius: 24px; }
+  .agendar__palco { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .agendar__chamada { gap: 18px; }
+  .agendar__titulo { font-size: min(15.5vw, 76px); }
+  .agendar__chamada .corpo { font-size: 17px; }
   .agendar__acoes, .agendar__acoes .botao { width: 100%; justify-content: space-between; }
-  .agendar__dados > div { grid-template-columns: 92px minmax(0, 1fr); padding: 14px 0; }
-  .rodape { grid-template-columns: 1fr; gap: 18px; margin-top: 26px; padding: 0 10px; }
+  .agendar__ela { width: var(--ela-w); justify-self: center; }
+  .agendar__nome { bottom: calc(var(--ela-h) * 0.3); font-size: 31vw; }
+  .agendar__dados { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; }
+  .agendar__dados > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 16px 0; }
+  .agendar__dados > div + div { border-top: 1px solid rgb(from var(--salvia) r g b / 0.22); }
+  .agendar__dados dt { margin: 0; padding-top: 2px; }
+  .agendar__dados dd { display: grid; justify-items: start; gap: 8px; }
+  .rodape { grid-template-columns: 1fr; gap: 18px; margin-top: 24px; }
   .rodape__legal { text-align: left; }
 }
