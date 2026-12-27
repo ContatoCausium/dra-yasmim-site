@@ -1,6 +1,6 @@
-/* Dúvidas: o título e a chamada à esquerda, presos enquanto a lista passa; as respostas abrem saindo do desfoque. */
+/* Dúvidas: o título e a chamada à esquerda; as respostas abrem saindo do desfoque. */
 .duvidas__miolo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: calc(64 * var(--su)); align-items: start; }
-.duvidas__cab { position: sticky; top: calc(110 * var(--su)); display: grid; gap: calc(20 * var(--su)); justify-items: start; }
+.duvidas__cab { display: grid; gap: calc(20 * var(--su)); justify-items: start; }
 .duvidas__cab .corpo { max-width: 34ch; }
 .duvidas__link { font-size: 16px; font-weight: 500; letter-spacing: -0.012em; margin-top: 4px; }
 .duvida { border-top: 1px solid rgb(var(--tinta-rgb) / 0.13); }
@@ -42,7 +42,7 @@
 
 @media (max-width: 899px) {
   .duvidas__miolo { grid-template-columns: 1fr; gap: 28px; }
-  .duvidas__cab { position: static; gap: 14px; }
+  .duvidas__cab { gap: 14px; }
   .duvida__p { font-size: 18px; padding: 18px 0; gap: 14px; }
   .duvida__r p { padding: 0 8px 20px 0; font-size: 16px; }
 }
